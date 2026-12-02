@@ -15,6 +15,7 @@ import type { SiteSettings } from "@/lib/admin/types";
 import { LANGS, type Lang } from "@/i18n/translations";
 import { useI18n } from "@/i18n/I18nProvider";
 import { fetchSiteSettings, saveSiteSettingsApi } from "@/lib/cms/client";
+import { defaultLiveStream, resolveLiveEmbed } from "@/lib/data/live-stream";
 import { toast } from "sonner";
 
 function SettingsAdminPage() {
@@ -56,6 +57,13 @@ function SettingsAdminPage() {
         address: { ...draft.contact.address, [lang]: value },
       },
     });
+  };
+
+  const liveStream = draft?.liveStream ?? defaultLiveStream();
+  const liveEmbed = resolveLiveEmbed(liveStream.url);
+  const updateLive = (patch: Partial<SiteSettings["liveStream"]>) => {
+    if (!draft) return;
+    setSettings({ ...draft, liveStream: { ...liveStream, ...patch } });
   };
 
   const onSave = () => {
@@ -202,6 +210,58 @@ function SettingsAdminPage() {
               />
             </div>
           </div>
+        </CardContent>
+      </Card>
+
+      <Card className={liveStream.enabled ? "border-red-500/60" : undefined}>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-base">
+            {liveStream.enabled ? <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-red-600" /> : null}
+            {t.admin.settings.liveSection}
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-5">
+          <div className="flex items-center justify-between gap-4 rounded-lg border p-4">
+            <div className="space-y-1">
+              <Label>{t.admin.settings.liveEnabled}</Label>
+              <p className="text-xs text-muted-foreground">{t.admin.settings.liveHelp}</p>
+            </div>
+            <Switch checked={liveStream.enabled} onCheckedChange={(checked) => updateLive({ enabled: checked })} />
+          </div>
+          <div className="space-y-1.5">
+            <Label>{t.admin.settings.liveUrl}</Label>
+            <Input
+              value={liveStream.url}
+              onChange={(e) => updateLive({ url: e.target.value })}
+              placeholder="https://www.facebook.com/.../videos/..."
+              dir="ltr"
+            />
+            {liveStream.url && !liveEmbed ? (
+              <p className="text-xs text-destructive">Invalid URL · Lien invalide · رابط غير صالح</p>
+            ) : null}
+          </div>
+          <MultiLangTabs>
+            {(lang) => (
+              <div className="space-y-1.5">
+                <Label>{t.admin.settings.liveTitle}</Label>
+                <Input
+                  value={liveStream.title[lang]}
+                  onChange={(e) => updateLive({ title: { ...liveStream.title, [lang]: e.target.value } })}
+                />
+              </div>
+            )}
+          </MultiLangTabs>
+          {liveEmbed?.embedUrl ? (
+            <div className="relative aspect-video w-full max-w-xl overflow-hidden rounded-lg bg-black">
+              <iframe
+                src={liveEmbed.embedUrl.replace("autoplay=1", "autoplay=0")}
+                title="Live preview"
+                className="absolute inset-0 h-full w-full border-0"
+                allow="clipboard-write; encrypted-media; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            </div>
+          ) : null}
         </CardContent>
       </Card>
 

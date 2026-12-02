@@ -169,6 +169,13 @@ export const siteSettingsSchema = z.object({
   footerOrgName: localizedTextSchema,
   footerRights: localizedTextSchema,
   contact: siteContactInfoSchema,
+  liveStream: z
+    .object({
+      enabled: z.boolean(),
+      url: z.string().max(2000),
+      title: localizedTextSchema,
+    })
+    .optional(),
 });
 
 export const aboutOrgNodeSchema = z.object({

@@ -1,4 +1,5 @@
 import { normalizeSiteContactInfo } from "@/lib/data/contact-info";
+import { normalizeLiveStream } from "@/lib/data/live-stream";
 import { defaultSiteSettings } from "@/lib/admin/content-store";
 import type { Prisma } from "@/generated/prisma/client";
 import type {
@@ -407,6 +408,7 @@ export function mapSiteSettings(row: {
     footerOrgName: localizedOrDefault(row.footerOrgName, defaults.footerOrgName),
     footerRights: localizedOrDefault(row.footerRights, defaults.footerRights),
     contact: normalizeSiteContactInfo(row.contactInfo),
+    liveStream: normalizeLiveStream(row.contactInfo),
   };
 }
 

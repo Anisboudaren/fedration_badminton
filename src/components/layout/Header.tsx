@@ -9,6 +9,7 @@ import { LOGO_DARK_TEXT, LOGO_WHITE_TEXT } from "@/lib/brand-logos";
 import { BadmintonIcon } from "@/components/icons/BadmintonIcon";
 import { useI18n } from "@/i18n/I18nProvider";
 import { LangSwitcher } from "@/components/layout/LangSwitcher";
+import { LiveBadgeLink } from "@/components/layout/LiveStream";
 import { pickLocalized } from "@/lib/db/mappers";
 import { cn, assetUrl } from "@/lib/utils";
 
@@ -79,6 +80,7 @@ export function Header() {
         </button>
 
         <nav className="relative z-[205] flex h-full min-h-[100dvh] flex-col items-center justify-center gap-2 overflow-y-auto px-6 py-20">
+          <LiveBadgeLink onClick={() => setOpen(false)} className="mb-2 px-6 py-3 text-base" />
           {links.map((l) => (
             <Link
               key={l.to}
@@ -203,6 +205,8 @@ export function Header() {
               ),
             )}
           </nav>
+          <div className="ms-auto flex items-center gap-2 xl:ms-0">
+          <LiveBadgeLink />
           <button
             onClick={() => setOpen(!open)}
             className={cn(
@@ -214,6 +218,7 @@ export function Header() {
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
+          </div>
         </div>
       </div>
     </header>

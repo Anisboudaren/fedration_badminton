@@ -143,6 +143,12 @@ export type SiteContactInfo = {
   twitter: string;
 };
 
+export type LiveStreamSettings = {
+  enabled: boolean;
+  url: string;
+  title: LocalizedText;
+};
+
 export type SiteSettings = {
   heroTitle: LocalizedText;
   heroTagline: LocalizedText;
@@ -154,6 +160,7 @@ export type SiteSettings = {
   footerOrgName: LocalizedText;
   footerRights: LocalizedText;
   contact: SiteContactInfo;
+  liveStream: LiveStreamSettings;
 };
 
 export type AboutOrgNode = {

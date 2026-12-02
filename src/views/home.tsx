@@ -24,6 +24,7 @@ import { sortSponsorsByTier } from "@/lib/data/sponsors";
 import { BidiText, LtrNum } from "@/components/ui/bidi-text";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { LOGO_DARK_TEXT, LOGO_WHITE_TEXT } from "@/lib/brand-logos";
+import { LiveDot, LiveStreamSection, useActiveLiveStream } from "@/components/layout/LiveStream";
 import heroBg from "@/assets/hero-badminton.jpg";
 
 import brandTogether from "@/assets/branded images/ABF together we play.webp";
@@ -164,6 +165,7 @@ function SectionHeader({
 
 function Home({ initialData }: { initialData: HomePageData }) {
   const { t, lang } = useI18n();
+  const liveStream = useActiveLiveStream();
   const hero = {
     title: pickLocalized(initialData.settings.heroTitle, lang),
     tagline: pickLocalized(initialData.settings.heroTagline, lang),
@@ -232,6 +234,19 @@ function Home({ initialData }: { initialData: HomePageData }) {
             alt="ABF"
             className="h-36 w-auto max-w-[min(92vw,420px)] drop-shadow-2xl sm:h-44 md:h-52 lg:h-60"
           />
+          {liveStream ? (
+            <a
+              href="#live"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById("live")?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-red-600 px-5 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-lg shadow-red-600/40 transition hover:bg-red-700 sm:text-sm"
+            >
+              <LiveDot />
+              {t.live.badge} · {t.live.title}
+            </a>
+          ) : null}
           <h1 className="mt-8 max-w-3xl text-xl font-bold leading-snug sm:text-2xl md:text-3xl lg:text-4xl">
             {hero.title || t.hero.title}
           </h1>
@@ -259,6 +274,8 @@ function Home({ initialData }: { initialData: HomePageData }) {
           </span>
         </a>
       </section>
+
+      <LiveStreamSection />
 
       {/* NEWS (2/3) + EVENTS (1/3) */}
       <section id="home-content" className="container-px scroll-mt-24 py-12 md:py-16">

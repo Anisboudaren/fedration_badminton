@@ -1,4 +1,5 @@
 import { defaultSiteContactInfo } from "@/lib/data/contact-info";
+import { defaultLiveStream } from "@/lib/data/live-stream";
 import type {
   ArchiveYear,
   Article,
@@ -97,6 +98,7 @@ export function defaultSiteSettings(): SiteSettings {
       ar: "جميع الحقوق محفوظة",
     },
     contact: defaultSiteContactInfo(),
+    liveStream: defaultLiveStream(),
   };
 }
 
