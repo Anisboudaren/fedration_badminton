@@ -24,6 +24,13 @@ const nextConfig: NextConfig = {
           workerThreads: false,
           webpackBuildWorker: false,
           staticGenerationMaxConcurrency: 1,
+          webpackMemoryOptimizations: true,
+        },
+        productionBrowserSourceMaps: false,
+        webpack: (config: { cache?: unknown }) => {
+          // The webpack cache keeps compiled modules in memory; the host kills the build over its RAM limit.
+          config.cache = false;
+          return config;
         },
         // Type-checking runs in an extra process; types are checked before pushing instead.
         typescript: { ignoreBuildErrors: true },
